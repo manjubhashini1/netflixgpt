@@ -1,0 +1,30 @@
+Node 18+ recommended (node -v)
+
+Don’t use a globally installed CRA.
+
+1 Create the CRA app
+npx create-react-app my-app
+cd my-app
+
+2 Install Tailwind v4 (+ PostCSS plugin)
+npm i -D tailwindcss @tailwindcss/postcss
+
+3 Add PostCSS config (CommonJS!)
+
+Create postcss.config.js in the project root with exactly:
+
+// postcss.config.js
+module.exports = {
+  plugins: {
+    '@tailwindcss/postcss': {}, // ✅ Tailwind v4 PostCSS plugin
+  },
+};
+
+
+Do not use tailwindcss: {} here (that’s v3 syntax and causes the error you saw).
+
+4 Import Tailwind in your global CSS
+
+Open src/index.css (or create it) and put:
+
+@import "tailwindcss";
